@@ -4,9 +4,8 @@ Currently through "Chart Tools", Google is offering a possibility to generate Ja
 
 In general this could be achieved in two different ways:
 
-# Directly coding the javascript in order to display the chart on the page. This means everything gets executed on the client's browser.
-
-# Use the javascript, but download the data by using Ajax. This involves the server which would be responsible for returning the right data in order to generate the chart.
+- Directly coding the javascript in order to display the chart on the page. This means everything gets executed on the client's browser.
+- Use the javascript, but download the data by using Ajax. This involves the server which would be responsible for returning the right data in order to generate the chart.
 
 The Google DataTable .NET Wrapper library's aim is to address the second scenario, where the server side code is involved.
 
