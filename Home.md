@@ -157,7 +157,7 @@ var json = list.ToGoogleDataTable()
                .GetJson();
 ````
 
-For multiple series chart please check the following post: * [Chart with two series](https://googledatatablelib.codeplex.com/wikipage?title=Chart%20with%20two%20series)
+For multiple series chart please check the following post: * [Chart with two series](../Chart-with-two-series)
 
 ## Further information
 
