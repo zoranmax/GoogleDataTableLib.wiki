@@ -1,5 +1,3 @@
-## Introduction
-
 Currently through "Chart Tools", Google is offering a possibility to generate Javascript based charts directly in the browser. *
 
 In general this could be achieved in two different ways:
@@ -15,25 +13,21 @@ As I couldn't find an easy way to generate the needed Json formatted output dire
 Lets see the scenario for which this library becomes really useful:
 
 1. You are using .NET
-
 2. You want to use the Google Chart Tools in order to display charts on your web page.
-
 3. You want to generate the needed data directly on the server, and enable the browser to execute perhaps an Ajax call, and return all the necessary data
-
 4. You want to be sure to have the type safety and not generate the Json as required by google by yourself
 
 ## Lets see a basic example
 ### Client Side
 First of all, the web page should contain a reference to google visualization api's, 
-
-{code:html}
+```html
 <!--Load the AJAX API-->
 <script type="text/javascript" src="https://www.google.com/jsapi"></script>
 <!--Get the latest version of jquery -->
 <script src="http://code.jquery.com/jquery-latest.min.js" type="text/javascript"></script>
-{code:html}
+````
 
-{code:javascript}
+````html
 <script type="text/javascript">
     // Load the Visualization API and the piechart package.
     google.load('visualization', '1', {'packages':['corechart']('corechart')});
@@ -55,13 +49,13 @@ First of all, the web page should contain a reference to google visualization ap
         var chart = new google.visualization.ColumnChart(document.getElementById('chart_div'));
         chart.draw(data, { width: 400, height: 240 });
     }
-    </script>
-{code:javascript}
+</script>
+````
 
 and all this will be visualized as part of the "chart_div"
-{code:html}
+````html
 <div id="chart_div" style="width: 900px; height: 500px;"></div>
-{code:html}
+````
 
 ## Server Side
 
@@ -71,7 +65,7 @@ Here is where we create a Json string to be returned to the browser.
 
 Here is a possible implementation:
 
-{code:c#}
+````csharp
 public string GetStatisticsForChart(string messageCode)
 {
     //some repository that returns data....
@@ -106,27 +100,27 @@ public string GetStatisticsForChart(string messageCode)
     //Let's create a Json string as expected by the Google Charts API.
     return dt.GetJson();
 }
-{code:c#}
+````
 
 The output
 
-{code:php}
+````json
 {
 	"cols": [
 				{"type": "string", "id": "Year",  "label": "Year"}, 
 				{"type": "number", "id": "Count", "label": "Count"}
 			], 
 	"rows": [
-				{"c": [{"v": "2011"}, {"v": "1860"}]({_v__-_2011_},-{_v__-_1860_})}, 
-				{"c": [{"v": "2012"}, {"v": "2000"}]({_v__-_2012_},-{_v__-_2000_})}
+				{"c": [{"v": "2011"}, {"v": "1860"}] }, 
+				{"c": [{"v": "2012"}, {"v": "2000"}] }
 			]
 }
-{code:php}
+````
 
 ## Convert a System.Data.DataTable to Json
 It is possible to convert an ordinary .NET DataTable into a Google DataTable. The code below shows a very easy conversion of a table with three columns 
 
-{code:c#}
+````csharp
 using (var sysDt = new System.Data.DataTable())
 {
     sysDt.Columns.Add("firstcolumn", typeof(string));
@@ -144,12 +138,12 @@ using (var sysDt = new System.Data.DataTable())
      
     var json = dataTable.GetJson();
 }
-{code:c#}
+````
 
 ## Convert a List into Google DataTable
 This simple code shows how to use the extension method "ToGoogleDataTable() in order to conver the IEnumerable<T> object into a DataTable.
 
-{code:c#}
+````csharp
 var list = new[]()
                 {
                     new {Name = "Dogs", Count = 5},
@@ -161,7 +155,7 @@ var json = list.ToGoogleDataTable()
                .NewColumn(new Column(ColumnType.Number, "Count"), x => x.Count)
                .Build()
                .GetJson();
-{code:c#}
+````
 
 For multiple series chart please check the following post: * [Chart with two series](https://googledatatablelib.codeplex.com/wikipage?title=Chart%20with%20two%20series)
 
